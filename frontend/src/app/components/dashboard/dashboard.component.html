@@ -1,0 +1,47 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>SESBS Dashboard</h1>
+    <button (click)="logout()" class="logout-btn">Logout</button>
+  </header>
+
+  <main class="dashboard-content">
+    <div class="welcome-message" *ngIf="currentUser">
+      <h2>Welcome back, {{ currentUser.name }}!</h2>
+      <p>Manage your services and bookings from your personalized dashboard.</p>
+    </div>
+
+    <div class="user-info" *ngIf="currentUser">
+      <h2>Your Profile</h2>
+      <p><strong>Name:</strong> {{ currentUser.name }}</p>
+      <p><strong>Email:</strong> {{ currentUser.email }}</p>
+      <p><strong>Role:</strong> {{ currentUser.role | titlecase }}</p>
+    </div>
+
+    <div class="dashboard-cards">
+      <div class="card" [ngClass]="{'customer-card': currentUser?.role === 'customer', 'provider-card': currentUser?.role === 'provider'}">
+        <h3>{{ currentUser?.role === 'provider' ? 'Provider Panel' : 'Customer Panel' }}</h3>
+        <p>
+          {{ currentUser?.role === 'provider'
+            ? 'Manage your services, view bookings, and handle customer requests from your provider dashboard.'
+            : 'Browse available services, make bookings, and track your requests from your customer dashboard.'
+          }}
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Quick Actions</h3>
+        <p>
+          {{ currentUser?.role === 'provider'
+            ? 'Add new services, update availability, and communicate with customers.'
+            : 'Search for services, compare options, and book appointments easily.'
+          }}
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Account Settings</h3>
+        <p>Update your profile information, change password, and manage your account preferences.</p>
+      </div>
+    </div>
+  </main>
+</div>
